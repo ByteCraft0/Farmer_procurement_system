@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgBanner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#203E2C" />
+      <stop offset="50%" stop-color="#2C523B" />
+      <stop offset="100%" stop-color="#426B50" />
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#89A383" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#203E2C" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="280" rx="16" fill="url(#bgBanner)" />
+
+  <!-- Subtle Mountain Silhouette -->
+  <path d="M 0,160 Q 250,90 500,140 T 950,110 T 1200,130 L 1200,280 L 0,280 Z" fill="#203E2C" opacity="0.6" />
+
+  <!-- Terraced Fields Layers -->
+  <path d="M 0,190 Q 300,160 600,195 T 1200,180 L 1200,280 L 0,280 Z" fill="#30543C" opacity="0.75" />
+  <path d="M 0,225 Q 400,200 800,230 T 1200,215 L 1200,280 L 0,280 Z" fill="#426B50" opacity="0.8" />
+
+  <!-- Stylized Wheat Stalks on Right Margin -->
+  <g stroke="#B7C9AE" stroke-width="2.5" fill="none" opacity="0.45" transform="translate(1000, 40)">
+    <path d="M 60,220 Q 55,140 70,60" />
+    <path d="M 70,60 C 80,45 85,55 70,75 C 55,55 60,45 70,60" fill="#B7C9AE" opacity="0.6" />
+    <path d="M 68,90 C 82,75 88,85 68,105 C 48,85 54,75 68,90" fill="#B7C9AE" opacity="0.6" />
+    <path d="M 66,120 C 80,105 86,115 66,135 C 46,115 52,105 66,120" fill="#B7C9AE" opacity="0.6" />
+
+    <path d="M 110,220 Q 115,130 95,50" />
+    <path d="M 95,50 C 105,35 110,45 95,65 C 80,45 85,35 95,50" fill="#D2DFCC" opacity="0.7" />
+    <path d="M 98,80 C 112,65 118,75 98,95 C 78,75 84,65 98,80" fill="#D2DFCC" opacity="0.7" />
+    <path d="M 101,110 C 115,95 121,105 101,125 C 81,105 87,95 101,110" fill="#D2DFCC" opacity="0.7" />
+  </g>
+
+  <!-- Ambient Light Pattern -->
+  <circle cx="1080" cy="80" r="140" fill="url(#glow)" />
+</svg>

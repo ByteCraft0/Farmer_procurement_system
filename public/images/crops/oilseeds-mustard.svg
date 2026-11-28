@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="mustardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E3EBDD" />
+      <stop offset="100%" stop-color="#B7C9AE" />
+    </linearGradient>
+    <linearGradient id="yellowFlower" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCE043" />
+      <stop offset="100%" stop-color="#FBAB7E" />
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="300" rx="16" fill="url(#mustardBg)" />
+
+  <g transform="translate(200, 240)">
+    <!-- Slender green stems -->
+    <path d="M 0,0 Q -15,-90 0,-180" stroke="#426B50" stroke-width="4" fill="none" />
+    <path d="M -5,-50 Q -50,-120 -60,-170" stroke="#426B50" stroke-width="3" fill="none" />
+    <path d="M 5,-70 Q 50,-130 65,-180" stroke="#426B50" stroke-width="3" fill="none" />
+
+    <!-- Blooming Mustard Florets -->
+    <g fill="url(#yellowFlower)" stroke="#D48806" stroke-width="1">
+      <!-- Top Cluster -->
+      <circle cx="-10" cy="-195" r="9" />
+      <circle cx="10" cy="-195" r="9" />
+      <circle cx="0" cy="-210" r="10" />
+      <circle cx="0" cy="-185" r="9" />
+      <circle cx="0" cy="-197" r="4" fill="#664600" />
+
+      <!-- Left Cluster -->
+      <circle cx="-70" cy="-180" r="8" />
+      <circle cx="-55" cy="-180" r="8" />
+      <circle cx="-62" cy="-192" r="9" />
+      <circle cx="-62" cy="-170" r="8" />
+
+      <!-- Right Cluster -->
+      <circle cx="75" cy="-190" r="8" />
+      <circle cx="60" cy="-190" r="8" />
+      <circle cx="67" cy="-202" r="9" />
+      <circle cx="67" cy="-180" r="8" />
+    </g>
+
+    <!-- Slender Silique Pods -->
+    <path d="M -8,-100 Q -30,-120 -40,-135" stroke="#30543C" stroke-width="2.5" fill="none" />
+    <path d="M 8,-110 Q 30,-130 40,-145" stroke="#30543C" stroke-width="2.5" fill="none" />
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="wheatBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E3EBDD" />
+      <stop offset="100%" stop-color="#B7C9AE" />
+    </linearGradient>
+    <linearGradient id="goldSheaf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E5B94E" />
+      <stop offset="50%" stop-color="#C9982E" />
+      <stop offset="100%" stop-color="#8F6A17" />
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="300" rx="16" fill="url(#wheatBg)" />
+
+  <g transform="translate(200, 240)">
+    <!-- Central Stem -->
+    <path d="M 0,0 Q -10,-100 0,-180" stroke="#8F6A17" stroke-width="4" fill="none" />
+    
+    <!-- Left Stalks -->
+    <path d="M -5,0 Q -40,-90 -60,-160" stroke="#8F6A17" stroke-width="3" fill="none" opacity="0.8" />
+    <!-- Right Stalks -->
+    <path d="M 5,0 Q 40,-90 60,-160" stroke="#8F6A17" stroke-width="3" fill="none" opacity="0.8" />
+
+    <!-- Wheat Grains Array Center -->
+    <g fill="url(#goldSheaf)" stroke="#684D0E" stroke-width="1.2">
+      <ellipse cx="-12" cy="-170" rx="9" ry="16" transform="rotate(-30, -12, -170)" />
+      <ellipse cx="12" cy="-170" rx="9" ry="16" transform="rotate(30, 12, -170)" />
+      <ellipse cx="0" cy="-185" rx="8" ry="17" />
+
+      <ellipse cx="-14" cy="-145" rx="10" ry="17" transform="rotate(-35, -14, -145)" />
+      <ellipse cx="14" cy="-145" rx="10" ry="17" transform="rotate(35, 14, -145)" />
+
+      <ellipse cx="-15" cy="-120" rx="10" ry="17" transform="rotate(-35, -15, -120)" />
+      <ellipse cx="15" cy="-120" rx="10" ry="17" transform="rotate(35, 15, -120)" />
+
+      <ellipse cx="-15" cy="-95" rx="10" ry="17" transform="rotate(-35, -15, -95)" />
+      <ellipse cx="15" cy="-95" rx="10" ry="17" transform="rotate(35, 15, -95)" />
+
+      <!-- Left Ear Grains -->
+      <ellipse cx="-65" cy="-155" rx="8" ry="14" transform="rotate(-40, -65, -155)" />
+      <ellipse cx="-52" cy="-135" rx="8" ry="14" transform="rotate(-40, -52, -135)" />
+      <ellipse cx="-45" cy="-115" rx="8" ry="14" transform="rotate(-40, -45, -115)" />
+
+      <!-- Right Ear Grains -->
+      <ellipse cx="65" cy="-155" rx="8" ry="14" transform="rotate(40, 65, -155)" />
+      <ellipse cx="52" cy="-135" rx="8" ry="14" transform="rotate(40, 52, -135)" />
+      <ellipse cx="45" cy="-115" rx="8" ry="14" transform="rotate(40, 45, -115)" />
+    </g>
+
+    <!-- Binding Ribbon -->
+    <rect x="-24" y="-35" width="48" height="14" rx="4" fill="#426B50" stroke="#203E2C" stroke-width="1.5" />
+  </g>
+</svg>

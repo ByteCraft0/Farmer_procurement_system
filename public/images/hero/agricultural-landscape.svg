@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#89A383" stop-opacity="0.85" />
+      <stop offset="45%" stop-color="#B7C9AE" stop-opacity="0.9" />
+      <stop offset="85%" stop-color="#D2DFCC" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2D888" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#E3EBDD" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6E8A69" />
+      <stop offset="100%" stop-color="#426B50" />
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#557B61" />
+      <stop offset="100%" stop-color="#2D5239" />
+    </linearGradient>
+    <linearGradient id="fieldFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#426B50" />
+      <stop offset="50%" stop-color="#30543C" />
+      <stop offset="100%" stop-color="#203E2C" />
+    </linearGradient>
+    <linearGradient id="terraceGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B7C9AE" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#D2DFCC" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#89A383" stop-opacity="0.6" />
+    </linearGradient>
+    <pattern id="cropRows" width="40" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <path d="M 0,10 Q 20,5 40,10" fill="none" stroke="#A9BDA4" stroke-width="1.5" stroke-opacity="0.4" />
+      <circle cx="10" cy="10" r="1.5" fill="#E3EBDD" fill-opacity="0.5" />
+      <circle cx="30" cy="10" r="1.5" fill="#E3EBDD" fill-opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1600" height="700" fill="url(#skyGrad)" />
+
+  <!-- Soft Sunrise Aura -->
+  <circle cx="1150" cy="220" r="280" fill="url(#sunGrad)" />
+
+  <!-- Distant Mountain Ridge -->
+  <path d="M 0,380 Q 250,280 500,340 T 1000,310 T 1450,290 Q 1550,300 1600,330 L 1600,700 L 0,700 Z" fill="url(#hillBack)" opacity="0.6" />
+
+  <!-- Midground Rolling Crop Hills -->
+  <path d="M 0,420 Q 350,330 750,400 T 1300,360 Q 1500,370 1600,430 L 1600,700 L 0,700 Z" fill="url(#hillMid)" opacity="0.85" />
+
+  <!-- Agricultural Terraces & Crop Rows Pattern -->
+  <path d="M 0,460 Q 400,410 850,470 T 1600,450 L 1600,700 L 0,700 Z" fill="url(#fieldFront)" />
+  <rect y="460" width="1600" height="240" fill="url(#cropRows)" />
+
+  <!-- Terraced Contours -->
+  <path d="M 0,510 Q 350,470 700,520 T 1350,490 Q 1500,510 1600,530" fill="none" stroke="#89A383" stroke-width="3" opacity="0.7" />
+  <path d="M 0,560 Q 450,520 900,570 T 1600,550" fill="none" stroke="#B7C9AE" stroke-width="3.5" opacity="0.8" />
+  <path d="M 0,620 Q 380,580 800,630 T 1600,610" fill="none" stroke="#D2DFCC" stroke-width="4" opacity="0.9" />
+
+  <!-- Silhouettes of Indian Rural Trees (Acacia & Banyan) -->
+  <g fill="#203E2C" opacity="0.7">
+    <path d="M 280,440 C 275,410 240,400 230,370 C 215,400 180,410 185,440 Z" />
+    <path d="M 230,440 L 230,465 L 235,465 L 235,440 Z" />
+    <path d="M 1320,430 C 1315,395 1280,390 1270,360 C 1255,390 1220,395 1225,430 Z" />
+    <path d="M 1270,430 L 1270,455 L 1275,455 L 1275,430 Z" />
+  </g>
+
+  <!-- Modern Tractor Silhouette Working the Field -->
+  <g fill="#426B50" transform="translate(980, 500) scale(0.65)" opacity="0.85">
+    <rect x="20" y="30" width="55" height="30" rx="4" fill="#203E2C" />
+    <rect x="35" y="10" width="28" height="22" rx="3" fill="#30543C" />
+    <polygon points="63,22 85,26 85,45 63,45" fill="#203E2C" />
+    <circle cx="32" cy="60" r="18" fill="#203E2C" stroke="#A9BDA4" stroke-width="3" />
+    <circle cx="78" cy="62" r="11" fill="#203E2C" stroke="#A9BDA4" stroke-width="2.5" />
+    <line x1="8" y1="55" x2="22" y2="55" stroke="#203E2C" stroke-width="4" />
+  </g>
+
+  <!-- Gentle Vignette Gradient Overlay -->
+  <rect width="1600" height="700" fill="url(#fieldFront)" opacity="0.25" />
+</svg>

@@ -1,16 +1,6 @@
-export type BookingStatus =
-  | "booked"
-  | "waiting"
-  | "serving"
-  | "completed"
-  | "cancelled";
+export type BookingStatus = "booked" | "waiting" | "serving" | "completed" | "cancelled";
 
-export const STATUS_FLOW: BookingStatus[] = [
-  "booked",
-  "waiting",
-  "serving",
-  "completed",
-];
+export const STATUS_FLOW: BookingStatus[] = ["booked", "waiting", "serving", "completed"];
 
 export const STATUS_LABEL: Record<BookingStatus, string> = {
   booked: "Slot booked",
@@ -50,6 +40,10 @@ export type Booking = {
   token_number: string;
   booking_time: string;
   status: BookingStatus;
+  crop?: string;
+  quantity_kg?: number;
+  farmer_name?: string;
+  farmer_phone?: string;
 };
 
 export const today = () => {
@@ -62,7 +56,18 @@ export const today = () => {
   return `${year}-${month}-${day}`;
 };
 
-export function formatToken(token: string | number) {
+export function formatToken(token: string | number | null | undefined): string {
+  if (
+    token === null ||
+    token === undefined ||
+    token === 0 ||
+    token === "0" ||
+    token === "A-000" ||
+    token === ""
+  ) {
+    return "—";
+  }
+
   const value = String(token);
 
   if (value.startsWith("A-")) {
@@ -72,11 +77,51 @@ export function formatToken(token: string | number) {
   return `A-${value.padStart(3, "0")}`;
 }
 
+export interface QueueOverviewCentre {
+  centre_id: number;
+  centre_name: string;
+  location: string;
+  capacity: number;
+  serving_token: string;
+  serving_token_raw: number | null;
+  is_serving: boolean;
+  active_cycle_number: number;
+  cycle_start: string;
+  cycle_end: string;
+  next_cycle_reset: string;
+  pending_farmers: number;
+  status: "operational" | "open" | "idle";
+  last_updated: string;
+}
+
+export async function fetchQueueOverview(
+  centreId?: number | string,
+): Promise<QueueOverviewCentre[]> {
+  const url = centreId
+    ? `${API}/api/centres/queue-overview?centre_id=${centreId}`
+    : `${API}/api/centres/queue-overview`;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("Failed to fetch queue cycle overview");
+  }
+  return response.json();
+}
+
 export function formatTime(time: string) {
   return time.slice(0, 5);
 }
 
 const API = "http://localhost:5000";
+
+function getAuthHeader(): Record<string, string> {
+  if (typeof window !== "undefined") {
+    const token = localStorage.getItem("agronex_token");
+    if (token) {
+      return { Authorization: `Bearer ${token}` };
+    }
+  }
+  return {};
+}
 
 export async function fetchCentres(): Promise<Centre[]> {
   const response = await fetch(`${API}/api/centres`);
@@ -88,13 +133,8 @@ export async function fetchCentres(): Promise<Centre[]> {
   return response.json();
 }
 
-export async function fetchSlots(
-  centreId: string,
-  date: string
-): Promise<Slot[]> {
-  const response = await fetch(
-    `${API}/api/slots?centre_id=${centreId}&date=${date}`
-  );
+export async function fetchSlots(centreId: string, date: string): Promise<Slot[]> {
+  const response = await fetch(`${API}/api/slots?centre_id=${centreId}&date=${date}`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch slots");
@@ -103,10 +143,7 @@ export async function fetchSlots(
   return response.json();
 }
 
-export async function fetchBookings(
-  centreId?: string,
-  slotId?: string
-): Promise<Booking[]> {
+export async function fetchBookings(centreId?: string, slotId?: string): Promise<Booking[]> {
   const params = new URLSearchParams();
 
   if (centreId) {
@@ -119,11 +156,13 @@ export async function fetchBookings(
 
   const query = params.toString();
 
-  const url = query
-    ? `${API}/api/bookings?${query}`
-    : `${API}/api/bookings`;
+  const url = query ? `${API}/api/bookings?${query}` : `${API}/api/bookings`;
 
-  const response = await fetch(url);
+  const response = await fetch(url, {
+    headers: {
+      ...getAuthHeader(),
+    },
+  });
 
   if (!response.ok) {
     throw new Error("Failed to fetch bookings");
@@ -132,12 +171,12 @@ export async function fetchBookings(
   return response.json();
 }
 
-export async function fetchMyBookings(
-  userId: string
-): Promise<Booking[]> {
-  const response = await fetch(
-    `${API}/api/bookings/farmer/${userId}`
-  );
+export async function fetchMyBookings(userId: string): Promise<Booking[]> {
+  const response = await fetch(`${API}/api/bookings/farmer/${userId}`, {
+    headers: {
+      ...getAuthHeader(),
+    },
+  });
 
   if (!response.ok) {
     throw new Error("Failed to fetch your bookings");
@@ -146,14 +185,12 @@ export async function fetchMyBookings(
   return response.json();
 }
 
-export async function createBooking(
-  farmerId: string,
-  slotId: string
-): Promise<Booking> {
+export async function createBooking(farmerId: string, slotId: string): Promise<Booking> {
   const response = await fetch(`${API}/api/bookings`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      ...getAuthHeader(),
     },
     body: JSON.stringify({
       farmer_id: Number(farmerId),
@@ -170,15 +207,13 @@ export async function createBooking(
   return data.booking;
 }
 
-export async function markArrived(
-  bookingId: string
-): Promise<Booking> {
-  const response = await fetch(
-    `${API}/api/bookings/${bookingId}/arrive`,
-    {
-      method: "PATCH",
-    }
-  );
+export async function markArrived(bookingId: string): Promise<Booking> {
+  const response = await fetch(`${API}/api/bookings/${bookingId}/arrive`, {
+    method: "PATCH",
+    headers: {
+      ...getAuthHeader(),
+    },
+  });
 
   const data = await response.json();
 
@@ -189,21 +224,32 @@ export async function markArrived(
   return data.booking;
 }
 
+export async function cancelBooking(bookingId: string): Promise<Booking> {
+  const response = await fetch(`${API}/api/bookings/${bookingId}/cancel`, {
+    method: "PATCH",
+    headers: {
+      ...getAuthHeader(),
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Failed to cancel booking");
+  }
+
+  return data.booking;
+}
+
 export function peopleAhead(
   myToken: string | number,
   currentToken: number,
-  waiting: Array<string | number>
+  waiting: Array<string | number>,
 ) {
-  const myNumber = parseInt(
-    String(myToken).replace("A-", ""),
-    10
-  );
+  const myNumber = parseInt(String(myToken).replace("A-", ""), 10);
 
   const ahead = waiting.filter((token) => {
-    const number = parseInt(
-      String(token).replace("A-", ""),
-      10
-    );
+    const number = parseInt(String(token).replace("A-", ""), 10);
 
     return number > currentToken && number < myNumber;
   }).length;
@@ -211,9 +257,6 @@ export function peopleAhead(
   return Math.max(0, ahead);
 }
 
-export function waitMinutes(
-  ahead: number,
-  avgMinutes: number
-) {
+export function waitMinutes(ahead: number, avgMinutes: number) {
   return ahead * avgMinutes;
 }
