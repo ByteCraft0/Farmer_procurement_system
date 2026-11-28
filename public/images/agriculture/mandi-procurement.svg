@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="mandiSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D2DFCC" />
+      <stop offset="100%" stop-color="#E3EBDD" />
+    </linearGradient>
+    <linearGradient id="siloGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#426B50" />
+      <stop offset="50%" stop-color="#89A383" />
+      <stop offset="100%" stop-color="#203E2C" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="500" fill="url(#mandiSky)" />
+
+  <!-- Ground -->
+  <rect y="360" width="1000" height="140" fill="#B7C9AE" />
+  <line x1="0" y1="360" x2="1000" y2="360" stroke="#89A383" stroke-width="4" />
+
+  <!-- Modern Grain Silos in Background -->
+  <g transform="translate(120, 140)">
+    <!-- Silo 1 -->
+    <rect x="0" y="40" width="100" height="180" rx="8" fill="url(#siloGrad)" opacity="0.85" />
+    <path d="M 0,40 Q 50,0 100,40 Z" fill="#203E2C" opacity="0.9" />
+    <line x1="20" y1="50" x2="20" y2="220" stroke="#E3EBDD" stroke-width="1.5" opacity="0.4" />
+    <line x1="50" y1="50" x2="50" y2="220" stroke="#E3EBDD" stroke-width="1.5" opacity="0.4" />
+    <line x1="80" y1="50" x2="80" y2="220" stroke="#E3EBDD" stroke-width="1.5" opacity="0.4" />
+
+    <!-- Silo 2 -->
+    <rect x="115" y="20" width="110" height="200" rx="8" fill="url(#siloGrad)" />
+    <path d="M 115,20 Q 170,-20 225,20 Z" fill="#203E2C" />
+    <line x1="140" y1="30" x2="140" y2="220" stroke="#E3EBDD" stroke-width="1.5" opacity="0.5" />
+    <line x1="170" y1="30" x2="170" y2="220" stroke="#E3EBDD" stroke-width="1.5" opacity="0.5" />
+    <line x1="200" y1="30" x2="200" y2="220" stroke="#E3EBDD" stroke-width="1.5" opacity="0.5" />
+
+    <!-- Silo 3 -->
+    <rect x="240" y="50" width="95" height="170" rx="8" fill="url(#siloGrad)" opacity="0.8" />
+    <path d="M 240,50 Q 287,15 335,50 Z" fill="#203E2C" opacity="0.85" />
+  </g>
+
+  <!-- Mandi Covered Weighment Shed -->
+  <g transform="translate(520, 220)">
+    <polygon points="0,60 400,30 420,70 0,90" fill="#203E2C" />
+    <!-- Pillars -->
+    <rect x="30" y="88" width="14" height="130" fill="#426B50" />
+    <rect x="150" y="80" width="14" height="138" fill="#426B50" />
+    <rect x="270" y="70" width="14" height="148" fill="#426B50" />
+    <rect x="380" y="60" width="14" height="158" fill="#426B50" />
+
+    <!-- Electronic Weighing Scale Platform -->
+    <rect x="180" y="195" width="80" height="15" rx="3" fill="#203E2C" />
+    <rect x="215" y="165" width="10" height="30" fill="#30543C" />
+    <circle cx="220" cy="160" r="12" fill="#E3EBDD" stroke="#203E2C" stroke-width="2" />
+
+    <!-- Stacks of Jute Grain Bags (Wheat / Paddy) -->
+    <g fill="#A9BDA4" stroke="#89A383" stroke-width="1.5">
+      <rect x="55" y="185" width="40" height="16" rx="4" />
+      <rect x="58" y="170" width="36" height="16" rx="4" />
+      <rect x="62" y="155" width="30" height="16" rx="4" />
+
+      <rect x="100" y="185" width="40" height="16" rx="4" />
+      <rect x="98" y="170" width="38" height="16" rx="4" />
+      <rect x="300" y="185" width="42" height="16" rx="4" />
+      <rect x="303" y="170" width="38" height="16" rx="4" />
+      <rect x="305" y="155" width="34" height="16" rx="4" />
+    </g>
+  </g>
+</svg>

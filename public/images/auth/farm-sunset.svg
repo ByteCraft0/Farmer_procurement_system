@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="twilightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#203E2C" />
+      <stop offset="35%" stop-color="#2C523B" />
+      <stop offset="70%" stop-color="#426B50" />
+      <stop offset="100%" stop-color="#89A383" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="65%" r="40%">
+      <stop offset="0%" stop-color="#F2D888" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#426B50" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#twilightSky)" />
+  <circle cx="400" cy="650" r="280" fill="url(#sunGlow)" />
+
+  <!-- Distant Hill Crests -->
+  <path d="M 0,660 Q 200,600 450,640 T 800,610 L 800,1000 L 0,1000 Z" fill="#203E2C" opacity="0.65" />
+  <path d="M 0,720 Q 300,670 600,710 T 800,690 L 800,1000 L 0,1000 Z" fill="#1B3324" opacity="0.85" />
+  <path d="M 0,790 Q 250,750 550,780 T 800,760 L 800,1000 L 0,1000 Z" fill="#15281C" />
+
+  <!-- Majestic Banyan Tree Silhouette -->
+  <g fill="#0E1A12" opacity="0.95">
+    <path d="M 160,820 C 130,730 80,700 60,630 C 50,570 110,500 180,480 C 240,460 320,490 350,550 C 370,590 350,650 330,710 C 310,770 280,820 260,830 Z" />
+    <path d="M 180,830 L 190,750 L 220,750 L 230,830 Z" />
+    <!-- Aerial roots -->
+    <line x1="120" y1="620" x2="115" y2="820" stroke="#0E1A12" stroke-width="4" />
+    <line x1="280" y1="630" x2="285" y2="820" stroke="#0E1A12" stroke-width="3.5" />
+  </g>
+
+  <!-- Tractor Silhouette in Foreground -->
+  <g fill="#E3EBDD" opacity="0.8" transform="translate(480, 800) scale(0.9)">
+    <rect x="20" y="30" width="60" height="32" rx="4" fill="#E3EBDD" />
+    <rect x="36" y="8" width="30" height="24" rx="3" fill="#B7C9AE" />
+    <polygon points="65,22 90,26 90,46 65,46" fill="#E3EBDD" />
+    <circle cx="34" cy="62" r="20" fill="#203E2C" stroke="#E3EBDD" stroke-width="4" />
+    <circle cx="82" cy="64" r="13" fill="#203E2C" stroke="#E3EBDD" stroke-width="3" />
+  </g>
+
+  <!-- Agronex Overlay Brand Motif -->
+  <g transform="translate(80, 100)" fill="#E3EBDD">
+    <circle cx="40" cy="40" r="30" fill="#203E2C" stroke="#89A383" stroke-width="2" />
+    <path d="M 30,50 C 30,35 45,25 55,25 C 55,40 40,50 30,50 Z" fill="#89A383" />
+    <text x="85" y="48" font-family="'Manrope', sans-serif" font-size="28" font-weight="700" fill="#E3EBDD" letter-spacing="1">AGRONEX</text>
+    <text x="85" y="70" font-family="'Inter', sans-serif" font-size="13" fill="#B7C9AE">Connecting Fields to Future</text>
+  </g>
+</svg>

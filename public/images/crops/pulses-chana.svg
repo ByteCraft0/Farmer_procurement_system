@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pulsesBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E3EBDD" />
+      <stop offset="100%" stop-color="#D2DFCC" />
+    </linearGradient>
+    <linearGradient id="podGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#89A383" />
+      <stop offset="100%" stop-color="#426B50" />
+    </linearGradient>
+    <linearGradient id="chanaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4A359" />
+      <stop offset="100%" stop-color="#A67027" />
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="300" rx="16" fill="url(#pulsesBg)" />
+
+  <g transform="translate(200, 150)">
+    <!-- Natural Pulse Pods -->
+    <path d="M -80,-30 C -60,-70 20,-80 70,-40 C 90,-20 80,10 50,20 C 10,30 -60,0 -80,-30 Z" fill="url(#podGrad)" stroke="#203E2C" stroke-width="2.5" />
+    <path d="M -75,-25 C -40,-45 10,-45 60,-15" stroke="#B7C9AE" stroke-width="2" fill="none" opacity="0.6" />
+
+    <!-- Open Pod showing fresh grains -->
+    <path d="M -60,40 C -40,15 40,15 80,45 C 90,65 70,85 40,90 C 0,95 -50,75 -60,40 Z" fill="#30543C" stroke="#203E2C" stroke-width="2.5" />
+
+    <!-- Round Chana/Gram Pulses -->
+    <circle cx="-25" cy="55" r="14" fill="url(#chanaGrad)" stroke="#784E18" stroke-width="1.5" />
+    <circle cx="10" cy="52" r="15" fill="url(#chanaGrad)" stroke="#784E18" stroke-width="1.5" />
+    <circle cx="45" cy="58" r="13" fill="url(#chanaGrad)" stroke="#784E18" stroke-width="1.5" />
+
+    <!-- Loose grains on surface -->
+    <circle cx="-85" cy="80" r="13" fill="url(#chanaGrad)" stroke="#784E18" stroke-width="1.5" />
+    <circle cx="-55" cy="95" r="12" fill="url(#chanaGrad)" stroke="#784E18" stroke-width="1.5" />
+    <circle cx="85" cy="85" r="14" fill="url(#chanaGrad)" stroke="#784E18" stroke-width="1.5" />
+  </g>
+</svg>
